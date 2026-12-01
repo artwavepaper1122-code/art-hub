@@ -1,371 +1,46 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>미술 수업 프로그램 허브</title>
-<style>
-:root{--bg:#faf7f2;--card:#fff;--text:#2b2622;--sub:#7a7069;--line:#e6ded3;--accent:#d9622b;--blue:#2a56b0;--soft:#eef3fb;--warn:#fff4d6;--warnline:#f0d9a0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--text:#f3ede6;--sub:#a8a095;--line:#403a35;--accent:#f08a54;--blue:#8fb4ff;--soft:#26303f;--warn:#3a3220;--warnline:#5a4a28;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1917;--card:#292524;--text:#f3ede6;--sub:#a8a095;--line:#403a35;--accent:#f08a54;--blue:#8fb4ff;--soft:#26303f;--warn:#3a3220;--warnline:#5a4a28;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-main{max-width:980px;margin:0 auto;padding:18px 14px 70px}
-h1{font-size:1.55rem;margin:0 0 6px;line-height:1.3}
-h2{font-size:1.1rem;margin:0 0 10px}
-.sub{color:var(--sub);margin:0 0 12px;font-size:.92rem}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
-button.p,.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
-button:disabled{opacity:.5;cursor:default}
-input[type=text],input[type=password],textarea,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:.85rem;color:var(--sub);margin:12px 0 4px}
-.hide{display:none}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:70;padding:14px}
-.modal.hide{display:none}
-.modal .box{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto}
-.modal.wide .box{max-width:640px}
-.modal h2{margin:0 0 6px}
-.lrow{display:flex;gap:6px;margin:6px 0;align-items:center;flex-wrap:wrap}
-.lrow input[type=text]{flex:1;min-width:120px}
-.lrow .ck{display:flex;align-items:center;gap:4px;margin:0;font-size:.82rem;white-space:nowrap}
-.lrow button{padding:6px 10px}
-.admbar{position:sticky;top:0;z-index:30;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}
-.admbar .btns{margin-top:8px}
-.admbar button{padding:6px 10px;font-size:.84rem}
-.footadm{text-align:center;margin-top:18px}
-.footadm button{border:0;background:transparent;color:var(--sub);font-size:.8rem;text-decoration:underline;padding:4px 8px}
-
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.top h1{margin:0;font-size:1.35rem;flex:1}
-.burger{width:44px;height:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-radius:12px}
-.burger i{display:block;width:20px;height:2.5px;background:var(--text);border-radius:2px}
-.search{margin-bottom:10px}
-.tabname{font-weight:700;font-size:1.05rem;margin:4px 0 8px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tag{padding:4px 11px;border-radius:99px;font-size:.84rem}
-.tag.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-.tag small{opacity:.65;margin-left:3px}
-#stat{font-size:.85rem;color:var(--sub);margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.card h3{margin:0;font-size:1.05rem}
-.card p{margin:0;font-size:.88rem;color:var(--sub);flex:1}
-.card .tg{display:flex;flex-wrap:wrap;gap:5px}
-.card .tg button{padding:1px 9px;font-size:.76rem;border-radius:99px}
-.card .act{display:flex;gap:6px;margin-top:6px}
-.card .act a{flex:1;text-align:center;text-decoration:none;background:var(--accent);color:#fff;border-radius:10px;padding:8px 10px;font-size:.92rem}
-.card .act a.off{background:var(--line);color:var(--sub);pointer-events:none}
-.card .act button{padding:6px 10px;font-size:.82rem}
-.pill{font-size:.72rem;color:var(--blue);font-weight:700}
-.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
-.drawer.hide{display:none}
-.dbox{width:min(82vw,310px);height:100%;background:var(--card);padding:16px;overflow:auto}
-.dbox h2{margin:0 0 10px}
-.dbox button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:12px 14px}
-.dbox button.on{background:var(--text);color:var(--bg)}
-.dbox small{opacity:.7;margin-left:4px}
-.trow{display:flex;gap:6px;margin:6px 0;align-items:center}
-.trow input{flex:1}
-.trow button{padding:8px 10px}
-</style>
-</head>
-<body>
-<main>
-<div id="admbar" class="admbar hide">
-<div id="admTxt"></div>
-<div class="btns">
-<button class="p" id="admAdd">➕ 항목 추가</button>
-<button id="admTabs">🗂️ 탭 관리</button>
-<button id="admPw">🔑 비밀번호 변경</button>
-<button id="admSave">💾 저장 파일 만들기</button>
-<button id="admReset">처음 상태로</button>
-<button id="admExit">관리자 나가기</button>
-</div>
-</div>
-
-<div class="top">
-<button class="burger" id="burger" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
-<h1>🏠 미술 수업 프로그램 허브</h1>
-</div>
-<input type="text" class="search" id="q" placeholder="🔍 이름, 설명, 태그로 검색">
-<div class="tabname" id="tabName"></div>
-<div class="tags" id="tags"></div>
-<p id="stat"></p>
-<div class="grid" id="grid"></div>
-<div class="footadm"><button id="admOpen">⚙ 관리자</button></div>
-</main>
-
-<div id="drawer" class="drawer hide"><div class="dbox" id="dbox"></div></div>
-
-<div id="itemModal" class="modal hide"><div class="box">
-<h2 id="imTitle">항목 등록</h2>
-<p class="sub" style="margin:0">https:// 로 시작하는 링크만 등록할 수 있어요.</p>
-<label for="fTab">탭</label><select id="fTab"></select>
-<label for="fTitle">이름</label><input type="text" id="fTitle" maxlength="40">
-<label for="fUrl">링크</label><input type="text" id="fUrl" maxlength="500" placeholder="https://...">
-<label for="fDesc">설명 (선택)</label><textarea id="fDesc" maxlength="150"></textarea>
-<label for="fTags">태그 (쉼표로 구분)</label><input type="text" id="fTags" maxlength="100" placeholder="예: 중학교, 디자인, 색채">
-<div class="sug" id="sug" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"></div>
-<p id="imErr" style="color:#c0392b;font-size:.85rem;min-height:1.3em;margin:6px 0 0"></p>
-<div class="btns"><button class="p" id="imSave">저장하기</button><button id="imCancel">취소</button></div>
-</div></div>
-
-<div id="tabModal" class="modal hide"><div class="box">
-<h2>🗂️ 탭 관리</h2>
-<p class="sub">탭 이름을 고치거나 순서를 바꾸고, 새 탭을 추가해요. '전체 검색' 탭은 항상 맨 위에 있어요.</p>
-<div id="tabRows"></div>
-<div class="trow"><input type="text" id="newTab" maxlength="14" placeholder="새 탭 이름 (예: 연수 자료)"><button class="p" id="tabAdd">+ 추가</button></div>
-<div class="btns"><button class="p" id="tabApply">적용</button><button id="tabCancel">취소</button></div>
-</div></div>
-
-<div id="pwChgModal" class="modal hide"><div class="box">
-<h2>🔑 비밀번호 변경</h2>
-<label for="pc0">현재 비밀번호</label><input type="password" id="pc0" maxlength="30">
-<label for="pc1">새 비밀번호 (4자 이상)</label><input type="password" id="pc1" maxlength="30">
-<label for="pc2">새 비밀번호 확인</label><input type="password" id="pc2" maxlength="30">
-<p id="pcMsg" class="sub" style="margin:8px 0 0;min-height:1.4em"></p>
-<div class="btns"><button class="p" id="pcGo">변경</button><button id="pcCancel">닫기</button></div>
-</div></div>
-
-<div id="dlg" class="modal hide" style="z-index:95"><div class="box" style="text-align:center">
-<p id="dlgMsg" style="font-size:1rem;line-height:1.6;margin:6px 0 14px;white-space:pre-line"></p>
-<div class="btns" style="justify-content:center;margin-top:0"><button class="p" id="dlgYes">확인</button><button id="dlgNo" class="hide">아니요</button></div>
-</div></div>
-<div id="pwModal" class="modal hide" style="z-index:90"><div class="box">
-<h2 id="pwT">🔒 관리자 비밀번호</h2>
-<input type="password" id="pwIn" maxlength="30" placeholder="비밀번호" autocomplete="off">
-<p class="sub" id="pwMsg" style="margin:8px 0 0;min-height:1.4em"></p>
-<div class="btns"><button class="p" id="pwGo">확인</button><button id="pwCancel">취소</button></div>
-</div></div>
-
-<script>
-
-var $=function(i){return document.getElementById(i)};
-async function sha(x){
-  try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("artsite:"+x));return Array.from(new Uint8Array(b)).map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("")}
-  catch(e){return "x:"+x}
-}
-async function checkPw(hash,pw){if(!hash)return pw==="1234";return (await sha(pw))===hash}
-function safeUrl(u){u=String(u||"").trim();if(!u)return "";if(/^https:\/\/[^\s]+$/i.test(u))return u;if(/^[A-Za-z0-9_\-.\/]+$/.test(u))return u;return ""}
-function download(name,text){
-  var b=new Blob([text],{type:"application/json"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-}
-var dlgCb=null;
-function uiAlert(msg){$("dlgMsg").textContent=msg;$("dlgNo").classList.add("hide");$("dlgYes").textContent="확인";dlgCb=null;$("dlg").classList.remove("hide")}
-function uiConfirm(msg,yes,label){$("dlgMsg").textContent=msg;$("dlgNo").classList.remove("hide");$("dlgYes").textContent=label||"예";dlgCb=yes;$("dlg").classList.remove("hide")}
-$("dlgYes").addEventListener("click",function(){var cb=dlgCb;dlgCb=null;$("dlg").classList.add("hide");if(cb)cb()});
-$("dlgNo").addEventListener("click",function(){dlgCb=null;$("dlg").classList.add("hide")});
-var pwCb=null,pwTries=0,pwHashGetter=function(){return ""};
-function askPw(cb,title){
-  pwCb=cb;$("pwT").textContent=title||"🔒 관리자 비밀번호";$("pwIn").value="";$("pwMsg").textContent="";
-  $("pwModal").classList.remove("hide");$("pwIn").focus();
-}
-$("pwCancel").addEventListener("click",function(){$("pwModal").classList.add("hide")});
-$("pwIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("pwGo").click()});
-$("pwGo").addEventListener("click",async function(){
-  if(pwTries>=5){$("pwMsg").textContent="시도 횟수가 너무 많아요. 새로고침 후 다시 해 주세요.";return}
-  if(await checkPw(pwHashGetter(),$("pwIn").value)){pwTries=0;$("pwModal").classList.add("hide");var cb=pwCb;pwCb=null;if(cb)cb()}
-  else{pwTries++;$("pwMsg").textContent="비밀번호가 맞지 않아요. ("+pwTries+"/5)"}
-});
-function listEditor(box,items,cols,blank){
-  var wrap=document.createElement("div");box.appendChild(wrap);var rows=[];
-  function addRow(it){
-    it=it||{};var r=document.createElement("div");r.className="lrow";var inputs={};
-    cols.forEach(function(c){
-      var i=document.createElement("input");
-      if(c.check){i.type="checkbox";i.checked=!!it[c.k];var lb=document.createElement("label");lb.className="ck";lb.appendChild(i);lb.appendChild(document.createTextNode(c.ph));r.appendChild(lb)}
-      else{i.type="text";i.placeholder=c.ph;i.value=it[c.k]||"";r.appendChild(i)}
-      inputs[c.k]=i;
-    });
-    var d=document.createElement("button");d.type="button";d.textContent="✕";
-    d.addEventListener("click",function(){wrap.removeChild(r);rows=rows.filter(function(x){return x!==inputs})});
-    r.appendChild(d);wrap.appendChild(r);rows.push(inputs);
+{
+ "tabs": [
+  {
+   "id": "t-prog",
+   "name": "수업 프로그램"
+  },
+  {
+   "id": "t-train",
+   "name": "연수 자료"
+  },
+  {
+   "id": "t-school",
+   "name": "학교 자료"
   }
-  (items||[]).forEach(addRow);
-  var add=document.createElement("button");add.type="button";add.textContent="+ 추가";add.addEventListener("click",function(){addRow(blank)});box.appendChild(add);
-  return function(){
-    return rows.map(function(r){var o={};cols.forEach(function(c){o[c.k]=c.check?r[c.k].checked:r[c.k].value.trim()});return o})
-      .filter(function(o){return cols.some(function(c){return !c.check&&o[c.k]})});
-  };
-}
-function today(){var d=new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일"}
-
-var DEFAULT={
- tabs:[{id:"t-prog",name:"수업 프로그램"},{id:"t-train",name:"연수 자료"},{id:"t-school",name:"학교 자료"}],
- items:[{id:"i-color",tab:"t-prog",title:"나만의 색 연구소",url:"https://내아이디.github.io/art-color-lab/",desc:"아크릴 물감 12색으로 색을 섞고, 컬러칩에 이야기를 붙여 이름을 짓고, 이미지로 저장해요.",tags:["미술","중학교","색채","디자인"]}],
- pw:"",updated:""
-};
-var DK="artlab_hub_draft",AK="artlab_hub_admin",data=null,hasDraft=false,curTab="all",sel=[],query="",editing=null,tmpTabs=[];
-function isAdmin(){try{return sessionStorage.getItem(AK)==="1"}catch(e){return false}}
-function setAdmin(v){try{if(v)sessionStorage.setItem(AK,"1");else sessionStorage.removeItem(AK)}catch(e){}}
-function getDraft(){try{var v=localStorage.getItem(DK);return v?JSON.parse(v):null}catch(e){return null}}
-function commit(){try{localStorage.setItem(DK,JSON.stringify(data))}catch(e){}hasDraft=true;render()}
-pwHashGetter=function(){return data?data.pw:""};
-function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-
-async function load(){
-  var d=null;
-  try{var r=await fetch("hub-data.json?_="+Date.now(),{cache:"no-store"});if(r.ok)d=await r.json()}catch(e){}
-  data=Object.assign({},DEFAULT,d||{});hasDraft=false;
-  if(isAdmin()){var dr=getDraft();if(dr){data=Object.assign({},DEFAULT,dr);hasDraft=true}}
-  if(curTab!=="all"&&!data.tabs.some(function(t){return t.id===curTab}))curTab="all";
-  render();
-}
-function tabName(id){var t=data.tabs.filter(function(x){return x.id===id})[0];return t?t.name:"기타"}
-function itemsIn(tab){return tab==="all"?data.items:data.items.filter(function(i){return i.tab===tab})}
-function isHttps(u){return /^https:\/\/[^\s]+\.[^\s]+/i.test(u||"")}
-
-function render(){
-  var adm=isAdmin();
-  $("admbar").classList.toggle("hide",!adm);
-  $("admOpen").classList.toggle("hide",adm);
-  $("admTxt").textContent=hasDraft?"✏️ 관리자 모드 · 고친 내용이 아직 다른 사람에게는 보이지 않아요. '저장 파일 만들기' → GitHub에 올리면 반영돼요.":"✏️ 관리자 모드";
-  // 메뉴
-  var db=$("dbox");db.textContent="";
-  var h=document.createElement("h2");h.textContent="메뉴";db.appendChild(h);
-  function tabBtn(id,name){
-    var b=document.createElement("button");b.className=curTab===id?"on":"";
-    b.appendChild(document.createTextNode(name));var s=document.createElement("small");s.textContent=itemsIn(id).length;b.appendChild(s);
-    b.addEventListener("click",function(){curTab=id;sel=[];$("drawer").classList.add("hide");render()});db.appendChild(b);
+ ],
+ "items": [
+  {
+   "tab": "t-prog",
+   "title": "명지중학교 미술과",
+   "url": "https://joyhanju.github.io/",
+   "desc": "",
+   "tags": [
+    "중학교",
+    "고등학교",
+    "미술",
+    "AI"
+   ],
+   "id": "imx498o40sxu1"
+  },
+  {
+   "id": "i-color",
+   "tab": "t-prog",
+   "title": "나만의 색 연구소",
+   "url": "https://내아이디.github.io/art-color-lab/",
+   "desc": "아크릴 물감 12색으로 색을 섞고, 컬러칩에 이야기를 붙여 이름을 짓고, 이미지로 저장해요.",
+   "tags": [
+    "미술",
+    "중학교",
+    "색채",
+    "디자인"
+   ]
   }
-  tabBtn("all","🔍 전체 검색");
-  data.tabs.forEach(function(t){tabBtn(t.id,t.name)});
-  $("tabName").textContent=(curTab==="all"?"🔍 전체 검색":tabName(curTab))+(curTab==="all"?" · 모든 탭의 자료를 한꺼번에 찾아요":"");
-  // 태그
-  var items=itemsIn(curTab),counts={};
-  items.forEach(function(p){(p.tags||[]).forEach(function(g){counts[g]=(counts[g]||0)+1})});
-  var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b)});
-  sel=sel.filter(function(g){return counts[g]});
-  var tb=$("tags");tb.textContent="";
-  var a0=document.createElement("button");a0.className="tag"+(sel.length?"":" on");a0.textContent="전체";a0.addEventListener("click",function(){sel=[];render()});tb.appendChild(a0);
-  names.forEach(function(g){
-    var b=document.createElement("button");b.className="tag"+(sel.indexOf(g)>=0?" on":"");b.appendChild(document.createTextNode("#"+g));
-    var s=document.createElement("small");s.textContent=counts[g];b.appendChild(s);b.addEventListener("click",function(){toggleTag(g)});tb.appendChild(b);
-  });
-  var q=query.trim().toLowerCase();
-  var list=items.filter(function(p){
-    if(!sel.every(function(g){return (p.tags||[]).indexOf(g)>=0}))return false;
-    if(!q)return true;
-    return (p.title+" "+(p.desc||"")+" "+(p.tags||[]).join(" ")+" "+tabName(p.tab)).toLowerCase().indexOf(q)>=0;
-  });
-  $("stat").textContent=list.length+"개"+(sel.length?" · 태그: "+sel.map(function(g){return "#"+g}).join(" "):"")+(q?" · 검색: "+query.trim():"");
-  var g=$("grid");g.textContent="";
-  if(!list.length){var e=document.createElement("p");e.className="sub";e.textContent=items.length?"조건에 맞는 자료가 없어요. 검색어나 태그를 바꿔 보세요.":"아직 자료가 없어요.";g.appendChild(e);return}
-  list.forEach(function(p){g.appendChild(card(p))});
+ ],
+ "pw": "",
+ "updated": "2026년 12월 1일"
 }
-function toggleTag(g){var i=sel.indexOf(g);if(i>=0)sel.splice(i,1);else sel.push(g);render()}
-function card(p){
-  var c=document.createElement("div");c.className="card";
-  if(curTab==="all"){var pl=document.createElement("div");pl.className="pill";pl.textContent=tabName(p.tab);c.appendChild(pl)}
-  var h=document.createElement("h3");h.textContent=p.title;c.appendChild(h);
-  var d=document.createElement("p");d.textContent=p.desc||"";c.appendChild(d);
-  var tg=document.createElement("div");tg.className="tg";
-  (p.tags||[]).forEach(function(t){var b=document.createElement("button");b.textContent="#"+t;b.addEventListener("click",function(){if(sel.indexOf(t)<0)sel.push(t);render()});tg.appendChild(b)});
-  c.appendChild(tg);
-  var act=document.createElement("div");act.className="act";
-  var a=document.createElement("a");
-  if(isHttps(p.url)&&p.url.indexOf("내아이디")<0){a.textContent="열기 ↗";a.href=p.url;a.target="_blank";a.rel="noopener noreferrer"}
-  else{a.textContent="주소 설정 필요";a.className="off"}
-  act.appendChild(a);
-  if(isAdmin()){
-    var ed=document.createElement("button");ed.textContent="수정";ed.addEventListener("click",function(){openItem(p)});
-    var dl=document.createElement("button");dl.textContent="삭제";
-    dl.addEventListener("click",function(){uiConfirm("'"+p.title+"'을(를) 삭제할까요?",function(){data.items=data.items.filter(function(x){return x.id!==p.id});commit()},"예, 삭제할게요")});
-    act.appendChild(ed);act.appendChild(dl);
-  }
-  c.appendChild(act);return c;
-}
-$("q").addEventListener("input",function(){query=this.value;render()});
-$("burger").addEventListener("click",function(){$("drawer").classList.remove("hide")});
-$("drawer").addEventListener("click",function(e){if(e.target===this)this.classList.add("hide")});
-
-/* ---------- 관리자 ---------- */
-$("admOpen").addEventListener("click",function(){askPw(function(){setAdmin(true);load()})});
-$("admExit").addEventListener("click",function(){setAdmin(false);load()});
-$("admReset").addEventListener("click",function(){uiConfirm("고친 내용(아직 올리지 않은 것)을 지우고, 올려 둔 내용으로 되돌릴까요?",function(){try{localStorage.removeItem(DK)}catch(e){}load()},"예, 되돌릴게요")});
-$("admSave").addEventListener("click",function(){
-  data.updated=today();commit();
-  download("hub-data.json",JSON.stringify(data,null,1));
-  uiAlert("hub-data.json 파일을 저장했어요.\n\nGitHub 저장소에서 Add file → Upload files로 같은 이름(hub-data.json)으로 올리면, 1~3분 뒤 모두에게 반영돼요.");
-});
-function parseTags(s){var out=[];s.split(/[,，]/).forEach(function(t){t=t.replace(/^#+/,"").trim().slice(0,12);if(t&&out.indexOf(t)<0)out.push(t)});return out.slice(0,8)}
-function openItem(p){
-  editing=p||null;
-  $("imTitle").textContent=p?"항목 수정":"항목 등록";
-  var sl=$("fTab");sl.textContent="";data.tabs.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name;sl.appendChild(o)});
-  sl.value=p?p.tab:(curTab!=="all"?curTab:(data.tabs[0]?data.tabs[0].id:""));
-  $("fTitle").value=p?p.title:"";$("fUrl").value=p?p.url:"";$("fDesc").value=p?(p.desc||""):"";$("fTags").value=p?(p.tags||[]).join(", "):"";
-  $("imErr").textContent="";
-  var s=$("sug");s.textContent="";var seen={};
-  ["초등학교","중학교","고등학교","미술","디자인","색채","미술사","AI","도구"].concat(data.items.reduce(function(a,x){return a.concat(x.tags||[])},[])).forEach(function(t){
-    if(seen[t])return;seen[t]=1;
-    var b=document.createElement("button");b.type="button";b.textContent="#"+t;b.style.cssText="padding:2px 9px;font-size:.78rem;border-radius:99px";
-    b.addEventListener("click",function(){var cur=parseTags($("fTags").value);if(cur.indexOf(t)<0)cur.push(t);$("fTags").value=cur.join(", ")});s.appendChild(b);
-  });
-  $("itemModal").classList.remove("hide");$("fTitle").focus();
-}
-$("admAdd").addEventListener("click",function(){
-  if(!data.tabs.length){uiAlert("먼저 '탭 관리'에서 탭을 하나 만들어 주세요.");return}
-  openItem(null);
-});
-$("imCancel").addEventListener("click",function(){$("itemModal").classList.add("hide")});
-$("imSave").addEventListener("click",function(){
-  var title=$("fTitle").value.trim(),url=$("fUrl").value.trim(),err=$("imErr");
-  if(!title){err.textContent="이름을 적어 주세요.";return}
-  if(!isHttps(url)){err.textContent="https:// 로 시작하는 올바른 링크를 적어 주세요.";return}
-  var tags=parseTags($("fTags").value);
-  if(!tags.length){err.textContent="태그를 하나 이상 붙여 주세요.";return}
-  var rec={tab:$("fTab").value,title:title,url:url,desc:$("fDesc").value.trim(),tags:tags};
-  if(editing){data.items=data.items.map(function(x){return x.id===editing.id?Object.assign({},x,rec):x})}
-  else{rec.id=uid("i");data.items.unshift(rec)}
-  $("itemModal").classList.add("hide");commit();
-});
-/* 탭 관리 */
-function renderTabRows(){
-  var box=$("tabRows");box.textContent="";
-  tmpTabs.forEach(function(t,i){
-    var r=document.createElement("div");r.className="trow";
-    var inp=document.createElement("input");inp.type="text";inp.maxLength=14;inp.value=t.name;inp.addEventListener("input",function(){t.name=inp.value});
-    var up=document.createElement("button");up.textContent="▲";up.disabled=i===0;up.addEventListener("click",function(){var x=tmpTabs.splice(i,1)[0];tmpTabs.splice(i-1,0,x);renderTabRows()});
-    var dn=document.createElement("button");dn.textContent="▼";dn.disabled=i===tmpTabs.length-1;dn.addEventListener("click",function(){var x=tmpTabs.splice(i,1)[0];tmpTabs.splice(i+1,0,x);renderTabRows()});
-    var del=document.createElement("button");del.textContent="삭제";
-    del.addEventListener("click",function(){
-      var n=data.items.filter(function(x){return x.tab===t.id}).length;
-      if(n){uiAlert("이 탭에 자료가 "+n+"개 있어요.\n먼저 자료를 다른 탭으로 옮기거나 삭제해 주세요.");return}
-      tmpTabs.splice(i,1);renderTabRows();
-    });
-    r.appendChild(inp);r.appendChild(up);r.appendChild(dn);r.appendChild(del);box.appendChild(r);
-  });
-}
-$("admTabs").addEventListener("click",function(){tmpTabs=data.tabs.map(function(t){return {id:t.id,name:t.name}});$("newTab").value="";renderTabRows();$("tabModal").classList.remove("hide")});
-$("tabAdd").addEventListener("click",function(){
-  var v=$("newTab").value.trim();if(!v)return;
-  if(tmpTabs.some(function(t){return t.name===v})){uiAlert("이미 있는 탭 이름이에요.");return}
-  tmpTabs.push({id:uid("t"),name:v});$("newTab").value="";renderTabRows();
-});
-$("tabCancel").addEventListener("click",function(){$("tabModal").classList.add("hide")});
-$("tabApply").addEventListener("click",function(){
-  var clean=tmpTabs.map(function(t){return {id:t.id,name:t.name.trim()}});
-  if(clean.some(function(t){return !t.name})){uiAlert("탭 이름을 비워 둘 수 없어요.");return}
-  data.tabs=clean;$("tabModal").classList.add("hide");commit();
-});
-/* 비밀번호 변경 */
-$("admPw").addEventListener("click",function(){["pc0","pc1","pc2"].forEach(function(i){$(i).value=""});$("pcMsg").textContent="";$("pwChgModal").classList.remove("hide")});
-$("pcCancel").addEventListener("click",function(){$("pwChgModal").classList.add("hide")});
-$("pcGo").addEventListener("click",async function(){
-  var m=$("pcMsg");
-  if(!await checkPw(data.pw,$("pc0").value)){m.textContent="현재 비밀번호가 맞지 않아요.";return}
-  if($("pc1").value.length<4){m.textContent="새 비밀번호는 4자 이상이어야 해요.";return}
-  if($("pc1").value!==$("pc2").value){m.textContent="새 비밀번호 확인이 달라요.";return}
-  data.pw=await sha($("pc1").value);commit();
-  m.textContent="✅ 바꿨어요. '저장 파일 만들기'로 파일을 올려야 모두에게 적용돼요.";
-});
-load();
-</script>
-</body>
-</html>
