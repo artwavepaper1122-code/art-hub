@@ -1,0 +1,46 @@
+{
+ "tabs": [
+  {
+   "id": "t-prog",
+   "name": "수업 프로그램"
+  },
+  {
+   "id": "t-train",
+   "name": "연수 자료"
+  },
+  {
+   "id": "t-school",
+   "name": "학교 자료"
+  }
+ ],
+ "items": [
+  {
+   "tab": "t-prog",
+   "title": "명지중학교 미술과",
+   "url": "https://joyhanju.github.io/",
+   "desc": "",
+   "tags": [
+    "중학교",
+    "고등학교",
+    "미술",
+    "AI"
+   ],
+   "id": "imx498o40sxu1"
+  },
+  {
+   "id": "i-color",
+   "tab": "t-prog",
+   "title": "나만의 색 연구소",
+   "url": "https://내아이디.github.io/art-color-lab/",
+   "desc": "아크릴 물감 12색으로 색을 섞고, 컬러칩에 이야기를 붙여 이름을 짓고, 이미지로 저장해요.",
+   "tags": [
+    "미술",
+    "중학교",
+    "색채",
+    "디자인"
+   ]
+  }
+ ],
+ "pw": "",
+ "updated": "2026년 12월 1일"
+}
