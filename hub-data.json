@@ -16,6 +16,19 @@
  "items": [
   {
    "tab": "t-prog",
+   "title": "미술실 점심시간 예약 프로그램",
+   "url": "https://script.google.com/macros/s/AKfycby3adCNmRkgtWU29WjhmZy6XBhrvYHoiKfpq8LuwgXB_PoWWvytIFzW6HzI7kIBC_mG/exec",
+   "desc": "점심시간에 미술실 오고 싶은 학생들 예약 페이지",
+   "tags": [
+    "중학교",
+    "고등학교",
+    "도구",
+    "AI"
+   ],
+   "id": "imx8ldqaxo88w"
+  },
+  {
+   "tab": "t-prog",
    "title": "명지중학교 미술과",
    "url": "https://joyhanju.github.io/",
    "desc": "",
