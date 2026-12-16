@@ -15,6 +15,44 @@
  ],
  "items": [
   {
+   "tab": "t-school",
+   "title": "진 편집 계산기",
+   "url": "https://muse.ai/s/jin-inswae-sunseo-gyesangi-txr7a73x0sxvpxj/TZGpN-kEFq4wbjP5jbbofn-Ua5EZH1wWX4QD41rBhYA?fbclid=PAVERTVgWN55tleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1Y85s4eslgvItQIOBgzZtxIA4FQnp-9XHmU-M-Cu46N7Ner_sSg1T4H4j4i_aem_hViNDIChN4F9F4bJQhj8pQ",
+   "desc": "진 편집 계산기, 진 인쇄 순서 계산기",
+   "tags": [
+    "진",
+    "잡지",
+    "편집",
+    "수업자료개발",
+    "디자인"
+   ],
+   "id": "imxpo3jo538ni"
+  },
+  {
+   "tab": "t-school",
+   "title": "카드뉴스 템플릿",
+   "url": "https://www.figma.com/design/Br3Rw4VHrwaOTHCr4tZzm3/mio-%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A4-%ED%85%9C%ED%94%8C%EB%A6%BF?node-id=0-1&p=f",
+   "desc": "템플릿 선택 후 컬러 폰트 변경 자유롭게 가능",
+   "tags": [
+    "폰트",
+    "템플릿",
+    "디자인",
+    "수업자료개발"
+   ],
+   "id": "imxpo2q9jgs6p"
+  },
+  {
+   "tab": "t-school",
+   "title": "상업용 무료 한글 폰트",
+   "url": "https://github.com/lilykwon/kr-font-skill?fbclid=PAVERTVgWN6pJleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp3fZWdlxf5hc8TQFkvD3U9hU3gJ5U9lO0zK0APg1rN8Ozi2A_MIq81zEgqJz_aem_oNzSb1eZpKSW6vwOW-gFLw",
+   "desc": "AI 티 안 나는 상업용 무료 한글 폰트, AI에게 찾아 달라고 하세요.\n\nAI한테 폰트를 물어보면 늘 주아체, 도현체 같은 비슷한 폰트만 나오죠. 이 스킬을 넣어 두면 Claude나 ChatGPT가\n\n브랜드 분위기에 맞는 상업용 무료 폰트를 실제 폰트 사이트(눈누,",
+   "tags": [
+    "폰트",
+    "수업자료개발"
+   ],
+   "id": "imxpo1m3pp93p"
+  },
+  {
    "tab": "t-prog",
    "title": "미술실 점심시간 예약 프로그램",
    "url": "https://script.google.com/macros/s/AKfycby3adCNmRkgtWU29WjhmZy6XBhrvYHoiKfpq8LuwgXB_PoWWvytIFzW6HzI7kIBC_mG/exec",
@@ -55,5 +93,5 @@
   }
  ],
  "pw": "",
- "updated": "2026년 12월 4일"
+ "updated": "2026년 12월 16일"
 }
