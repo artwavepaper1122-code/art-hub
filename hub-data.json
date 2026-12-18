@@ -16,6 +16,16 @@
  "items": [
   {
    "tab": "t-school",
+   "title": "자사고 외고 국제고 면접 가이드",
+   "url": "https://claude.ai/artifact/ATL51MxQJDetjvSgXkicwF",
+   "desc": "",
+   "tags": [
+    "중학교"
+   ],
+   "id": "imxs8w8a2cu23"
+  },
+  {
+   "tab": "t-school",
    "title": "진 편집 계산기",
    "url": "https://muse.ai/s/jin-inswae-sunseo-gyesangi-txr7a73x0sxvpxj/TZGpN-kEFq4wbjP5jbbofn-Ua5EZH1wWX4QD41rBhYA?fbclid=PAVERTVgWN55tleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1Y85s4eslgvItQIOBgzZtxIA4FQnp-9XHmU-M-Cu46N7Ner_sSg1T4H4j4i_aem_hViNDIChN4F9F4bJQhj8pQ",
    "desc": "진 편집 계산기, 진 인쇄 순서 계산기",
@@ -93,5 +103,5 @@
   }
  ],
  "pw": "",
- "updated": "2026년 12월 16일"
+ "updated": "2026년 12월 18일"
 }
